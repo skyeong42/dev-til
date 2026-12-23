@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dev TIL — 성수경 개발 기록</title>
+  <style>
+    :root { --line: #e5e5e5; --muted: #777; --accent: #2b6cb0; }
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, sans-serif; color: #222; line-height: 1.6; }
+    header { border-bottom: 2px solid #222; padding-bottom: 20px; margin-bottom: 32px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    header p { color: var(--muted); margin: 0; }
+    h2 { font-size: 15px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin: 40px 0 16px; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card .idea { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .tags { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; margin-right: 6px; }
+    .links a { display: inline-block; margin-right: 14px; font-size: 14px; text-decoration: none; color: var(--accent); font-weight: 600; }
+    .links a:hover { text-decoration: underline; }
+    .note { color: var(--muted); font-size: 13px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dev TIL 📚</h1>
+    <p>매일 배운 개발 지식과, 직접 떠올린 아이디어를 구현한 미니 프로젝트 기록</p>
+  </header>
+
+  <h2>Projects</h2>
+
+  <div class="card">
+    <h3>미니 피벗 테이블</h3>
+    <p class="idea">💡 엑셀에만 있는 줄 알았던 피벗 기능을, 웹에서 클릭만으로 집계·비교할 수 있게 만들어보자는 생각에서 출발했습니다.</p>
+    <div class="tags">
+      <span class="tag">JavaScript</span>
+      <span class="tag">라이브러리 없음</span>
+      <span class="tag">데이터 집계</span>
+    </div>
+    <div class="links">
+      <a href="javascript/mini-pivot/">▶ 데모 보기</a>
+      <a href="https://github.com/skyeong42/dev-til/blob/main/javascript/mini-pivot/개발기록.md">개발 기록</a>
+      <a href="https://github.com/skyeong42/dev-til/tree/main/javascript/mini-pivot">코드</a>
+    </div>
+  </div>
+
+  <h2>Code Notes</h2>
+
+  <div class="card">
+    <h3>SQL — 그룹별 최신 1건 뽑기</h3>
+    <p class="idea">ROW_NUMBER()로 "각 그룹마다 가장 최근 1건"만 뽑는 패턴 정리.</p>
+    <div class="links">
+      <a href="https://github.com/skyeong42/dev-til/tree/main/sql/row-number-latest">보러 가기</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Java — try / catch 예외 처리</h3>
+    <p class="idea">예외 구분, finally, 사용자 정의 예외까지 기본기 정리.</p>
+    <div class="links">
+      <a href="https://github.com/skyeong42/dev-til/tree/main/java/try-catch-basics">보러 가기</a>
+    </div>
+  </div>
+
+  <footer>
+    모든 예제는 가상의 더미 데이터로 직접 작성했습니다.<br>
+    GitHub: <a href="https://github.com/skyeong42/dev-til">github.com/skyeong42/dev-til</a>
+  </footer>
+</body>
+</html>
