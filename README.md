@@ -8,10 +8,10 @@
 - [미니 피벗 테이블](javascript/mini-pivot) — 행·열을 골라 데이터를 집계하고 비율(%)까지 보여주는 피벗
 
 ### SQL
-- (작성 예정)
+- [ROW_NUMBER()로 그룹별 최신 1건 뽑기](sql/row-number-latest) — 사원별 최근 발령 등 "그룹마다 최신 1건" 뽑는 패턴
 
 ### Java
-- (작성 예정)
+- [try / catch 예외 처리 기본](java/try-catch-basics) — 예외 구분·finally·사용자 정의 예외
 
 ## ✍️ 기록 방식
 - 하루에 하나씩, 새로 배우거나 정리한 내용을 올립니다.
