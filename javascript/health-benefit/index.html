@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>건강관리비 한도 계산기</title>
+  <style>
+    body { max-width: 560px; margin: 40px auto; padding: 0 16px; font-family: system-ui, sans-serif; color: #1f2937; line-height: 1.6; }
+    h1 { font-size: 22px; }
+    .form { display: grid; gap: 14px; margin: 20px 0; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .row label { width: 140px; font-size: 14px; }
+    input { padding: 8px; font-size: 15px; flex: 1; }
+    .result { border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin-top: 8px; background: #f9fafb; }
+    .result .line { display: flex; justify-content: space-between; padding: 4px 0; }
+    .result .total { font-weight: 700; font-size: 18px; border-top: 1px solid #d1d5db; margin-top: 8px; padding-top: 10px; }
+    .ok { color: #047857; }
+    .warn { color: #b91c1c; }
+    .note { color: #6b7280; font-size: 13px; margin-top: 18px; }
+    table { border-collapse: collapse; margin-top: 6px; font-size: 13px; }
+    th, td { border: 1px solid #e5e7eb; padding: 4px 10px; }
+  </style>
+</head>
+<body>
+  <h1>건강관리비 한도 계산기</h1>
+  <p>근속 기간에 따른 연간 한도 안에서, 이번에 신청할 수 있는 금액을 계산합니다.</p>
+
+  <div class="form">
+    <div class="row">
+      <label for="years">근속 연수</label>
+      <input type="number" id="years" min="0" step="1" value="4">
+    </div>
+    <div class="row">
+      <label for="usedAmt">올해 사용액(원)</label>
+      <input type="number" id="usedAmt" min="0" step="1000" value="150000">
+    </div>
+    <div class="row">
+      <label for="reqAmt">이번 신청액(원)</label>
+      <input type="number" id="reqAmt" min="0" step="1000" value="200000">
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <p class="note">
+    ※ 아래 한도는 예시로 정한 값입니다. 실제 회사 복리후생 규정과는 무관한 학습용 예제입니다.
+  </p>
+  <table>
+    <tr><th>근속</th><th>연간 한도(예시)</th></tr>
+    <tr><td>3년 미만</td><td>200,000원</td></tr>
+    <tr><td>3년 이상 ~ 5년 미만</td><td>300,000원</td></tr>
+    <tr><td>5년 이상</td><td>400,000원</td></tr>
+  </table>
+
+  <script>
+    const yearsInput = document.getElementById('years');
+    const usedInput = document.getElementById('usedAmt');
+    const reqInput = document.getElementById('reqAmt');
+    const resultBox = document.getElementById('result');
+
+    /** 근속 연수로 연간 한도 결정 (예시 값) */
+    function annualLimit(years) {
+      if (years < 3) return 200000;
+      if (years < 5) return 300000;
+      return 400000;
+    }
+
+    const won = (n) => n.toLocaleString() + '원';
+
+    function render() {
+      const years = Number(yearsInput.value) || 0;
+      const used = Number(usedInput.value) || 0;
+      const req = Number(reqInput.value) || 0;
+
+      const limit = annualLimit(years);
+      const remain = Math.max(limit - used, 0);         // 남은 한도
+      const approved = Math.min(req, remain);           // 이번에 승인 가능한 금액
+      const over = req - approved;                      // 한도 초과분
+
+      let html = ''
+        + '<div class="line"><span>연간 한도</span><span>' + won(limit) + '</span></div>'
+        + '<div class="line"><span>올해 사용액</span><span>' + won(used) + '</span></div>'
+        + '<div class="line"><span>남은 한도</span><span>' + won(remain) + '</span></div>'
+        + '<div class="line total"><span>이번 승인 가능액</span><span class="ok">' + won(approved) + '</span></div>';
+
+      if (over > 0) {
+        html += '<div class="line warn"><span>한도 초과(본인 부담)</span><span>' + won(over) + '</span></div>';
+      }
+      resultBox.innerHTML = html;
+    }
+
+    for (const el of [yearsInput, usedInput, reqInput]) {
+      el.addEventListener('input', render);
+    }
+    render();
+  </script>
+</body>
+</html>

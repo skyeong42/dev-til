@@ -53,7 +53,7 @@
 <body>
   <header>
     <h1>Dev TIL 📚</h1>
-    <p>여러 계열사가 함께 쓰는 대규모 인사 급여 시스템을 개발한 실무 경험을 바탕으로,<br>
+    <p>여러 계열사가 함께 쓰는 대규모 인사 급여 시스템을 개발한 실무 경험을 바탕으로<br>
        회사 코드나 데이터 없이 핵심 기능을 다시 구현하고 설계 아이디어를 정리한 기록입니다.</p>
   </header>
 
@@ -83,23 +83,41 @@
       {
         module: "공통/시스템",
         title: "피벗 분석 테이블",
-        idea: "실무에서 다룬 데이터 분석 화면의 피벗 기능을, 외부 라이브러리 없이 웹에서 클릭만으로 집계하고 비교할 수 있게 다시 구현했습니다.",
+        idea: "실무에서 다룬 데이터 분석 화면의 피벗 기능을 외부 라이브러리 없이 웹에서 클릭만으로 집계하고 비교할 수 있게 다시 구현했습니다.",
         tags: ["JavaScript", "라이브러리 없음", "데이터 집계"],
         demo: "javascript/pivot/",
         story: "javascript/pivot/개발기록.md",
         code: "javascript/pivot"
       },
       {
+        module: "근태",
+        title: "휴가 잔여일수 계산기",
+        idea: "입사일과 사용한 연차를 입력하면 근속에 따른 부여 일수와 남은 연차를 계산합니다. 근속 기간마다 달라지는 연차 부여 기준을 공개된 법 기준으로 다시 구현했습니다.",
+        tags: ["JavaScript", "날짜 계산", "연차"],
+        demo: "javascript/leave-balance/",
+        story: "javascript/leave-balance/개발기록.md",
+        code: "javascript/leave-balance"
+      },
+      {
+        module: "복리후생",
+        title: "건강관리비 한도 계산기",
+        idea: "근속에 따른 연간 한도 안에서 이번에 신청 가능한 금액과 초과분을 계산합니다. 한도가 있는 복리후생 지급 로직을 예시 기준으로 다시 구현했습니다.",
+        tags: ["JavaScript", "한도 계산", "복리후생"],
+        demo: "javascript/health-benefit/",
+        story: "javascript/health-benefit/개발기록.md",
+        code: "javascript/health-benefit"
+      },
+      {
         module: "코드노트",
         title: "SQL — 그룹별 최신 1건 뽑기",
-        idea: "ROW_NUMBER()로 \"각 그룹마다 가장 최근 1건\"만 뽑는 패턴 정리.",
+        idea: "ROW_NUMBER()를 사용해 각 그룹에서 가장 최근 1건만 뽑는 패턴을 정리했습니다.",
         tags: ["SQL", "Oracle"],
         code: "sql/row-number-latest"
       },
       {
         module: "코드노트",
         title: "Java — try / catch 예외 처리",
-        idea: "예외 구분, finally, 사용자 정의 예외까지 기본기 정리.",
+        idea: "예외를 구분해 처리하는 방법부터 finally와 사용자 정의 예외까지 기본기를 정리했습니다.",
         tags: ["Java", "예외 처리"],
         code: "java/try-catch-basics"
       }
