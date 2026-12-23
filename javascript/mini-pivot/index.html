@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미니 피벗</title>
+  <style>
+    body { max-width: 820px; margin: 40px auto; padding: 0 16px; font-family: sans-serif; color: #222; }
+    h1 { font-size: 22px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+    label { font-size: 14px; }
+    select { padding: 6px; font-size: 14px; }
+    table { border-collapse: collapse; margin-top: 8px; }
+    th, td { padding: 8px 14px; border: 1px solid #ddd; }
+    th { background: #f5f5f5; }
+    td { text-align: right; }
+    td.pct { color: #888; font-size: 12px; }
+    tr:last-child th, tr:last-child td { font-weight: bold; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <h1>미니 피벗 테이블</h1>
+  <p>행과 열을 골라 가상 판매 데이터를 집계합니다.</p>
+
+  <div class="controls">
+    <label>행 <select id="row"></select></label>
+    <label>열 <select id="col"></select></label>
+    <label>계산
+      <select id="calc">
+        <option value="sum">금액 합계</option>
+        <option value="count">건수</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="pct"> 비율(%) 표시</label>
+  </div>
+
+  <table id="pivot"></table>
+
+  <script>
+    // 가상의 더미 판매 데이터
+    const data = [
+      { 지역: '서울', 상품: '사과', 분기: '1분기', 금액: 1000 },
+      { 지역: '서울', 상품: '포도', 분기: '1분기', 금액: 2500 },
+      { 지역: '서울', 상품: '사과', 분기: '2분기', 금액: 1800 },
+      { 지역: '서울', 상품: '배',   분기: '2분기', 금액: 1300 },
+      { 지역: '부산', 상품: '사과', 분기: '1분기', 금액: 1200 },
+      { 지역: '부산', 상품: '포도', 분기: '2분기', 금액: 3000 },
+      { 지역: '부산', 상품: '배',   분기: '1분기', 금액: 900 },
+      { 지역: '대구', 상품: '포도', 분기: '2분기', 금액: 2100 }
+    ];
+    const fields = ['지역', '상품', '분기'];
+
+    const rowSelect = document.getElementById('row');
+    const colSelect = document.getElementById('col');
+    const calcSelect = document.getElementById('calc');
+    const pctCheck = document.getElementById('pct');
+    const table = document.getElementById('pivot');
+
+    for (const field of fields) {
+      rowSelect.add(new Option(field, field));
+      colSelect.add(new Option(field, field));
+    }
+    colSelect.value = '상품';
+
+    const uniqueValues = (field) => [...new Set(data.map((d) => d[field]))].sort();
+
+    function calculate(items) {
+      if (calcSelect.value === 'count') return items.length;
+      return items.reduce((sum, d) => sum + d.금액, 0);
+    }
+
+    function format(value, total) {
+      const num = value.toLocaleString();
+      if (!pctCheck.checked || total === 0) return num;
+      const pct = (value / total * 100).toFixed(1);
+      return num + ' (' + pct + '%)';
+    }
+
+    function render() {
+      const row = rowSelect.value;
+      const col = colSelect.value;
+      const cols = uniqueValues(col);
+      const grandTotal = calculate(data);
+
+      // 셀 값을 2차원으로 미리 계산
+      const summarize = (items) => [
+        ...cols.map((c) => calculate(items.filter((d) => d[col] === c))),
+        calculate(items)
+      ];
+
+      table.replaceChildren();
+
+      // 머리글
+      const head = table.insertRow();
+      head.append(th(row));
+      for (const c of cols) head.append(th(c));
+      head.append(th('합계'));
+
+      // 각 행
+      for (const r of uniqueValues(row)) {
+        const values = summarize(data.filter((d) => d[row] === r));
+        const tr = table.insertRow();
+        tr.append(th(r));
+        values.forEach((v) => tr.append(td(format(v, grandTotal))));
+      }
+
+      // 합계 행
+      const totalValues = summarize(data);
+      const totalRow = table.insertRow();
+      totalRow.append(th('합계'));
+      totalValues.forEach((v) => totalRow.append(td(format(v, grandTotal))));
+    }
+
+    function th(text) {
+      const el = document.createElement('th');
+      el.textContent = text;
+      return el;
+    }
+    function td(text) {
+      const el = document.createElement('td');
+      el.textContent = text;
+      return el;
+    }
+
+    for (const el of [rowSelect, colSelect, calcSelect, pctCheck]) {
+      el.addEventListener('change', render);
+    }
+    render();
+  </script>
+</body>
+</html>
