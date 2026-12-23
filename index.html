@@ -5,22 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dev TIL — 성수경 개발 기록</title>
   <style>
-    :root { --line: #e5e5e5; --muted: #777; --accent: #2b6cb0; }
+    :root {
+      --line: #e5e7eb; --muted: #6b7280; --accent: #2b6cb0;
+      --bg-soft: #f3f4f6; --radius: 12px;
+    }
     * { box-sizing: border-box; }
-    body { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; font-family: system-ui, sans-serif; color: #222; line-height: 1.6; }
-    header { border-bottom: 2px solid #222; padding-bottom: 20px; margin-bottom: 32px; }
+    body { max-width: 900px; margin: 0 auto; padding: 48px 20px 80px;
+      font-family: system-ui, "Segoe UI", sans-serif; color: #1f2937; line-height: 1.6; }
+
+    header { border-bottom: 2px solid #1f2937; padding-bottom: 20px; margin-bottom: 28px; }
     h1 { font-size: 28px; margin: 0 0 8px; }
     header p { color: var(--muted); margin: 0; }
-    h2 { font-size: 15px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; margin: 40px 0 16px; }
-    .card { border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
-    .card h3 { margin: 0 0 6px; font-size: 19px; }
-    .card .idea { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
-    .tags { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
-    .tag { display: inline-block; background: #f0f0f0; border-radius: 4px; padding: 2px 8px; margin-right: 6px; }
-    .links a { display: inline-block; margin-right: 14px; font-size: 14px; text-decoration: none; color: var(--accent); font-weight: 600; }
+
+    /* 탭 필터 */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tab { border: 1px solid var(--line); background: #fff; color: #374151;
+      padding: 7px 14px; border-radius: 999px; font-size: 14px; cursor: pointer; transition: .15s; }
+    .tab:hover { border-color: var(--accent); color: var(--accent); }
+    .tab.active { background: #1f2937; color: #fff; border-color: #1f2937; }
+    .tab .count { opacity: .6; font-size: 12px; margin-left: 4px; }
+
+    /* 카드 그리드 */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px;
+      display: flex; flex-direction: column; background: #fff; }
+    .card .module { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; letter-spacing: .3px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card .idea { color: var(--muted); font-size: 14px; margin: 0 0 14px; flex-grow: 1; }
+    .tags { margin-bottom: 14px; }
+    .tag { display: inline-block; background: var(--bg-soft); border-radius: 5px;
+      padding: 2px 8px; margin: 0 6px 6px 0; font-size: 12px; color: #4b5563; }
+    .links a { display: inline-block; margin-right: 14px; font-size: 14px;
+      text-decoration: none; color: var(--accent); font-weight: 600; }
     .links a:hover { text-decoration: underline; }
-    .note { color: var(--muted); font-size: 13px; }
-    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+    .empty { grid-column: 1 / -1; text-align: center; color: var(--muted);
+      padding: 40px; border: 1px dashed var(--line); border-radius: var(--radius); }
+
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent); }
+
+    section h2 { font-size: 15px; letter-spacing: 1px; color: var(--muted);
+      text-transform: uppercase; margin: 36px 0 16px; }
   </style>
 </head>
 <body>
@@ -29,44 +56,101 @@
     <p>매일 배운 개발 지식과, 직접 떠올린 아이디어를 구현한 미니 프로젝트 기록</p>
   </header>
 
-  <h2>Projects</h2>
-
-  <div class="card">
-    <h3>미니 피벗 테이블</h3>
-    <p class="idea">💡 엑셀에만 있는 줄 알았던 피벗 기능을, 웹에서 클릭만으로 집계·비교할 수 있게 만들어보자는 생각에서 출발했습니다.</p>
-    <div class="tags">
-      <span class="tag">JavaScript</span>
-      <span class="tag">라이브러리 없음</span>
-      <span class="tag">데이터 집계</span>
-    </div>
-    <div class="links">
-      <a href="javascript/mini-pivot/">▶ 데모 보기</a>
-      <a href="https://github.com/skyeong42/dev-til/blob/main/javascript/mini-pivot/개발기록.md">개발 기록</a>
-      <a href="https://github.com/skyeong42/dev-til/tree/main/javascript/mini-pivot">코드</a>
-    </div>
-  </div>
-
-  <h2>Code Notes</h2>
-
-  <div class="card">
-    <h3>SQL — 그룹별 최신 1건 뽑기</h3>
-    <p class="idea">ROW_NUMBER()로 "각 그룹마다 가장 최근 1건"만 뽑는 패턴 정리.</p>
-    <div class="links">
-      <a href="https://github.com/skyeong42/dev-til/tree/main/sql/row-number-latest">보러 가기</a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Java — try / catch 예외 처리</h3>
-    <p class="idea">예외 구분, finally, 사용자 정의 예외까지 기본기 정리.</p>
-    <div class="links">
-      <a href="https://github.com/skyeong42/dev-til/tree/main/java/try-catch-basics">보러 가기</a>
-    </div>
-  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
 
   <footer>
     모든 예제는 가상의 더미 데이터로 직접 작성했습니다.<br>
     GitHub: <a href="https://github.com/skyeong42/dev-til">github.com/skyeong42/dev-til</a>
   </footer>
+
+  <script>
+    const REPO = "https://github.com/skyeong42/dev-til";
+
+    // 모듈 표시 순서 (여기 순서대로 탭이 나옵니다)
+    const MODULES = ["공통·시스템", "급여", "근태", "복리후생", "인사", "코드노트"];
+
+    /* ─────────────────────────────────────────────
+       프로젝트 목록.
+       새 프로젝트는 이 배열에 객체 하나만 추가하면 카드가 자동 생성됩니다.
+         module : 위 MODULES 중 하나
+         demo   : 라이브 데모 경로 (없으면 생략)
+         story  : 개발기록 파일 경로 (없으면 생략)
+         code   : 코드 폴더 경로
+    ───────────────────────────────────────────── */
+    const projects = [
+      {
+        module: "공통·시스템",
+        title: "미니 피벗 테이블",
+        idea: "엑셀에만 있는 줄 알았던 피벗 기능을, 웹에서 클릭만으로 집계·비교할 수 있게 만들어보자는 생각에서 출발했습니다.",
+        tags: ["JavaScript", "라이브러리 없음", "데이터 집계"],
+        demo: "javascript/mini-pivot/",
+        story: "javascript/mini-pivot/개발기록.md",
+        code: "javascript/mini-pivot"
+      },
+      {
+        module: "코드노트",
+        title: "SQL — 그룹별 최신 1건 뽑기",
+        idea: "ROW_NUMBER()로 \"각 그룹마다 가장 최근 1건\"만 뽑는 패턴 정리.",
+        tags: ["SQL", "Oracle"],
+        code: "sql/row-number-latest"
+      },
+      {
+        module: "코드노트",
+        title: "Java — try / catch 예외 처리",
+        idea: "예외 구분, finally, 사용자 정의 예외까지 기본기 정리.",
+        tags: ["Java", "예외 처리"],
+        code: "java/try-catch-basics"
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const tabsEl = document.getElementById("tabs");
+    let active = "전체";
+
+    function countOf(mod) {
+      return mod === "전체" ? projects.length : projects.filter(p => p.module === mod).length;
+    }
+
+    function renderTabs() {
+      const list = ["전체", ...MODULES];
+      tabsEl.replaceChildren();
+      for (const mod of list) {
+        const n = countOf(mod);
+        const btn = document.createElement("button");
+        btn.className = "tab" + (mod === active ? " active" : "");
+        btn.innerHTML = mod + '<span class="count">' + n + '</span>';
+        btn.onclick = () => { active = mod; render(); };
+        tabsEl.append(btn);
+      }
+    }
+
+    function card(p) {
+      const links = [];
+      if (p.demo)  links.push('<a href="' + p.demo + '">▶ 데모 보기</a>');
+      if (p.story) links.push('<a href="' + REPO + '/blob/main/' + p.story + '">개발 기록</a>');
+      if (p.code)  links.push('<a href="' + REPO + '/tree/main/' + p.code + '">코드</a>');
+      const tags = p.tags.map(t => '<span class="tag">' + t + '</span>').join("");
+      return '<div class="card">' +
+        '<div class="module">' + p.module + '</div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p class="idea">' + p.idea + '</p>' +
+        '<div class="tags">' + tags + '</div>' +
+        '<div class="links">' + links.join("") + '</div>' +
+      '</div>';
+    }
+
+    function render() {
+      renderTabs();
+      const list = active === "전체" ? projects : projects.filter(p => p.module === active);
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty">아직 준비 중인 분야예요. 곧 채워집니다 🙂</div>';
+        return;
+      }
+      grid.innerHTML = list.map(card).join("");
+    }
+
+    render();
+  </script>
 </body>
 </html>
